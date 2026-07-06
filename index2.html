@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="ka" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>X AREA - Fitness Center</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <!-- Google Fonts (Montserrat & Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%2384cc16%22 stroke-width=%224%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><path d=%22M18 6 6 18%22/><path d=%22m6 6 12 12%22/></svg>">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .font-display { font-family: 'Montserrat', sans-serif; }
+    /* მალავს სკროლბარს ვიზუალურად */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 antialiased selection:bg-lime-500 selection:text-black">
+
+  <!-- Header / Navigation -->
+  <header class="fixed w-full z-50 bg-zinc-900/90 backdrop-blur-md border-b border-zinc-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <div class="flex flex-col">
+        <a href="#" class="font-display text-2xl font-black tracking-tighter text-lime-500">X AREA</a>
+        <p id="nav-subtitle" class="text-[10px] tracking-[0.2em] uppercase text-zinc-400">ფიტნეს ცენტრი • ქუთაისი</p>
+      </div>
+      
+      <nav class="hidden md:flex space-x-6 text-sm uppercase tracking-wider font-semibold text-zinc-300">
+        <a href="#about" id="ln-navAbout" class="hover:text-lime-500 transition">ჩვენ შესახებ</a>
+        <a href="#mma-section" id="ln-navMma" class="hover:text-lime-500 transition">MMA სექცია</a>
+        <a href="#advantages" id="ln-navAdvantages" class="hover:text-lime-500 transition">უპირატესობები</a>
+        <a href="#reviews" id="ln-navReviews" class="hover:text-lime-500 transition">შეფასებები</a>
+        <a href="#contact" id="ln-navContact" class="hover:text-lime-500 transition">კონტაქტი</a>
+      </nav>
+      
+      <div class="flex items-center gap-4">
+        <button onclick="toggleLanguage()" class="flex items-center gap-1.5 border border-zinc-700 bg-zinc-800/50 hover:bg-zinc-800 px-3 py-1.5 rounded-full text-xs font-bold tracking-wider text-lime-400 transition cursor-pointer">
+          <span id="lang-btn">EN</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative h-screen flex items-center justify-center text-white overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-black/60 to-zinc-950 z-10"></div>
+    <div class="absolute inset-0 opacity-25 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1920&q=80')"></div>
+    
+    <div class="relative z-20 text-center max-w-4xl mx-auto px-4 mt-20">
+      <span id="ln-heroTagline" class="text-lime-500 text-xs sm:text-sm font-bold tracking-[0.3em] uppercase block mb-4">შენი ტრანსფორმაციის ზონა</span>
+      <h1 id="ln-heroTitle" class="font-display text-5xl md:text-8xl font-black tracking-tight mb-6 uppercase">
+        მიაღწიე <br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-lime-400 to-emerald-500">მაქსიმუმს</span>
+      </h1>
+      <p id="ln-heroDesc" class="text-zinc-400 text-base md:text-xl max-w-2xl mx-auto font-light leading-relaxed mb-8">
+        საუკეთესო სივრცე ქუთაისში ვარჯიშისა და ჯანსაღი lifestyle-ისთვის. თანამედროვე ტრენაჟორები, დიდი სივრცე და კომფორტული საუნა სრულყოფილი შედეგისთვის.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+        <a href="#about" id="ln-heroBtnStart" class="w-full sm:w-auto bg-lime-500 hover:bg-lime-600 text-black px-8 py-4 rounded-full text-sm font-bold tracking-wide transition uppercase text-center shadow-lg shadow-lime-500/10">
+          გაიგე მეტი
+        </a>
+        <a href="tel:579055367" id="ln-heroBtnCall" class="w-full sm:w-auto bg-transparent border border-zinc-700 text-zinc-300 hover:bg-zinc-800 hover:text-white px-8 py-4 rounded-full text-sm font-medium tracking-wide transition uppercase text-center">
+          დარეკე და დაიწყე
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About & Price Section -->
+  <section id="about" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-6 space-y-6">
+        <div class="flex items-center gap-2">
+          <span class="text-lime-500 font-bold text-lg">★ 4.8</span>
+          <span id="ln-aboutReviewsCount" class="text-zinc-500 text-sm">(91 Google-ის შეფასება)</span>
+        </div>
+        <h2 id="ln-aboutTitle" class="font-display text-3xl sm:text-4xl font-black tracking-tight text-white uppercase">ყველაზე დიდი და აღჭურვილი დარბაზი ქუთაისში</h2>
+        <p id="ln-aboutDesc" class="text-zinc-400 leading-relaxed">
+          იქს არეა (X AREA) არის თანამედროვე ფიტნეს ცენტრი, რომელიც მდებარეობს სულხან-საბას გამზირზე. ჩვენ გთავაზობთ დიდ და კარგად ვენტილირებად სივრცეს, მრავალფეროვან პროფესიონალურ ტრენაჟორებს, კრივის ტომრებს და თავისუფალ ზონას თქვენი მაქსიმალური პროგრესისთვის.
+        </p>
+        
+        <div class="p-6 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-between">
+          <div>
+            <p id="ln-priceLabel" class="text-[11px] uppercase text-zinc-500 tracking-wider font-bold">ერთჯერადი ვიზიტი</p>
+            <p id="ln-priceVal" class="text-white font-black mt-1 text-2xl">15 ₾ <span class="text-xs font-normal text-zinc-500">/ მოიცავს საუნას</span></p>
+          </div>
+          <span class="text-3xl">🔥</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 pt-4 border-t border-zinc-800 text-center text-xs sm:text-sm">
+          <div>
+            <p id="ln-infoSaunaLabel" class="text-[11px] uppercase text-zinc-400 tracking-wider font-semibold">ფინური საუნა</p>
+            <p id="ln-infoSaunaVal" class="text-lime-500 font-semibold mt-1">✓ შედის ფასში</p>
+          </div>
+          <div>
+            <p id="ln-infoSpaceLabel" class="text-[11px] uppercase text-zinc-400 tracking-wider font-semibold">თავისუფალი სივრცე</p>
+            <p id="ln-infoSpaceVal" class="text-lime-500 font-semibold mt-1">✓ დიდი სავარჯიშო ზონა</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+        <img class="w-full h-80 object-cover rounded-2xl border border-zinc-800 opacity-90" src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=600&q=80" alt="Gym equipment">
+        <img class="w-full h-80 object-cover rounded-2xl border border-zinc-800 mt-8 opacity-90" src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=600&q=80" alt="Workout space">
+      </div>
+    </div>
+  </section>
+
+  <!-- მწვრთნელების სექცია კარუსელით (Partial Preview ეფექტით) -->
+  <section id="mma-section" class="py-24 bg-zinc-900 border-t border-b border-zinc-800 text-white overflow-hidden relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- სექციის სათაური -->
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span id="ln-mmaSectionTagline" class="text-lime-500 text-xs sm:text-sm font-bold tracking-[0.3em] uppercase block mb-3">პროფესიონალური წვრთნა</span>
+        <h2 id="ln-mmaSectionTitle" class="font-black text-4xl sm:text-5xl tracking-tight uppercase">ჩვენი ინსტრუქტორები</h2>
+      </div>
+
+      <!-- სლაიდერის კონტეინერი ისრებით ხელით გადასათვალიერებლად -->
+      <div class="relative">
+        <button onclick="prevSlide()" aria-label="წინა მწვრთნელი" class="hidden sm:flex absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 z-30 w-12 h-12 rounded-full bg-zinc-900 border border-zinc-700 hover:bg-lime-500 hover:border-lime-500 hover:text-black text-white items-center justify-center transition shadow-xl">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+        </button>
+        <button onclick="nextSlide()" aria-label="შემდეგი მწვრთნელი" class="hidden sm:flex absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 z-30 w-12 h-12 rounded-full bg-zinc-900 border border-zinc-700 hover:bg-lime-500 hover:border-lime-500 hover:text-black text-white items-center justify-center transition shadow-xl">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+        </button>
+
+      <div id="slider-container" class="flex flex-row overflow-x-auto snap-x snap-mandatory gap-6 no-scrollbar scroll-smooth py-4">
+        
+        <!-- სლაიდი 1: სოსო სვანაძე -->
+        <div id="slide-0" class="w-[85vw] lg:w-[70vw] shrink-0 snap-center grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-zinc-950 p-6 sm:p-10 rounded-3xl border border-zinc-800 transition-all duration-500">
+          <div class="lg:col-span-7 space-y-6">
+            <div>
+              <h3 id="ln-mmaTitle" class="font-black text-2xl sm:text-4xl tracking-tight uppercase mb-3">
+                შეგასწავლით <span class="text-transparent bg-clip-text bg-gradient-to-r from-lime-400 to-emerald-500">MMA</span>-ს
+              </h3>
+              <p id="ln-mmaDesc" class="text-zinc-400 text-sm sm:text-base leading-relaxed">
+                გსურს დაეუფლო შერეულ ორთაბრძოლებს საუკეთესოებისგან? შემოუერთდი ჩვენს ინტენსიურ ვარჯიშებს, სადაც განავითარებ ძალას, გამძლეობასა და საბრძოლო ტექნიკას.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-zinc-900 border border-zinc-800/60 flex flex-col sm:flex-row gap-4 items-start sm:items-center">
+              <div class="w-12 h-12 bg-lime-950 border border-lime-500/20 text-lime-400 rounded-full flex items-center justify-center text-lg font-black shrink-0">სს</div>
+              <div>
+                <h4 class="text-lg font-black tracking-wide text-white uppercase">სოსო სვანაძე</h4>
+                <p id="ln-mmaRole" class="text-lime-400 text-[11px] font-bold uppercase tracking-wider mb-1">MMA ფიტნეს ინსტრუქტორი</p>
+                <p id="ln-mmaTrainerDesc" class="text-zinc-400 text-xs sm:text-sm leading-relaxed">
+                  სოსო არის საქართველოს ჩემპიონი ჭიდაობაში, ასევე ევროპის პრიზიორი და უამრავი ტურნირის გამარჯვებული.
+                </p>
+              </div>
+            </div>
+            <div class="space-y-3">
+              <h5 id="ln-mmaScheduleTitle" class="text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-500">სავარჯიშო დღეები & საათები</h5>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="bg-zinc-900 border border-zinc-800 p-3 rounded-xl flex items-center gap-3">
+                  <span>📅</span><div><p id="ln-dayTue1" class="text-[10px] uppercase text-zinc-500 font-bold">სამშაბათი</p><p class="text-sm font-bold text-white mt-0.5">19:00</p></div>
+                </div>
+                <div class="bg-zinc-900 border border-zinc-800 p-3 rounded-xl flex items-center gap-3">
+                  <span>📅</span><div><p id="ln-dayThu1" class="text-[10px] uppercase text-zinc-500 font-bold">ხუთშაბათი</p><p class="text-sm font-bold text-white mt-0.5">19:00</p></div>
+                </div>
+                <div class="bg-zinc-900 border border-zinc-800 p-3 rounded-xl flex items-center gap-3">
+                  <span>📅</span><div><p id="ln-dayFri1" class="text-[10px] uppercase text-zinc-500 font-bold">პარასკევი</p><p class="text-sm font-bold text-white mt-0.5">19:00</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-5">
+            <img src="soso.png" alt="სოსო სვანაძე - MMA" class="w-full h-full object-cover object-top rounded-xl">
+          </div>
+        </div>
+
+        <!-- სლაიდი 2: ჯაბა ტყაბლაძე -->
+        <div id="slide-1" class="w-[85vw] lg:w-[70vw] shrink-0 snap-center grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-zinc-950 p-6 sm:p-10 rounded-3xl border border-zinc-800 transition-all duration-500">
+          <div class="lg:col-span-7 space-y-6">
+            <div>
+              <h3 id="ln-kbTitle" class="font-black text-2xl sm:text-4xl tracking-tight uppercase mb-3">
+                დაეუფლე <span class="text-transparent bg-clip-text bg-gradient-to-r from-lime-400 to-emerald-500">MMA</span>-ს ჩემპიონთან
+              </h3>
+              <p id="ln-kbDesc" class="text-zinc-400 text-sm sm:text-base leading-relaxed">
+                განავითარე საბრძოლო ხელოვნება, გაზარდე ძალა და გამძლეობა მსოფლიო დონის ინტენსიურ სავარჯიშო პროგრამებში.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-zinc-900 border border-zinc-800/60 flex flex-col sm:flex-row gap-4 items-start sm:items-center">
+              <div class="w-12 h-12 bg-lime-950 border border-lime-500/20 text-lime-400 rounded-full flex items-center justify-center text-lg font-black shrink-0">ჯტ</div>
+              <div>
+                <h4 class="text-lg font-black tracking-wide text-white uppercase">ჯაბა ტყაბლაძე</h4>
+                <p id="ln-kbRole" class="text-lime-400 text-[11px] font-bold uppercase tracking-wider mb-1">MMA ფიტნეს ინსტრუქტორი</p>
+                <p id="ln-kbTrainerDesc" class="text-zinc-400 text-xs sm:text-sm leading-relaxed">
+                  ჯაბა ტყაბლაძე მსოფლიო ჩემპიონი კიკბოქსში. ჯაბა ასევე გახლავთ საქართველოს ჩემპიონი და ბევრი საერთაშორისო ტურნირის გამარჯვებული💪
+                </p>
+              </div>
+            </div>
+            <div class="space-y-3">
+              <h5 id="ln-kbScheduleTitle" class="text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-500">სავარჯიშო დღეები & საათები</h5>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="bg-zinc-900 border border-zinc-800 p-3 rounded-xl flex items-center gap-3">
+                  <span>📅</span><div><p id="ln-dayTue2" class="text-[10px] uppercase text-zinc-500 font-bold">სამშაბათი</p><p class="text-sm font-bold text-white mt-0.5">19:00</p></div>
+                </div>
+                <div class="bg-zinc-900 border border-zinc-800 p-3 rounded-xl flex items-center gap-3">
+                  <span>📅</span><div><p id="ln-dayThu2" class="text-[10px] uppercase text-zinc-500 font-bold">ხუთშაბათი</p><p class="text-sm font-bold text-white mt-0.5">19:00</p></div>
+                </div>
+                <div class="bg-zinc-900 border border-zinc-800 p-3 rounded-xl flex items-center gap-3">
+                  <span>📅</span><div><p id="ln-dayFri2" class="text-[10px] uppercase text-zinc-500 font-bold">პარასკევი</p><p class="text-sm font-bold text-white mt-0.5">19:00</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-5">
+            <img src="jaba.png" alt="ჯაბა ტყაბლაძე - MMA" class="w-full h-full object-cover object-top rounded-xl">
+          </div>
+        </div>
+
+        <!-- სლაიდი 3: ზვიადი გიგატაძე -->
+        <div id="slide-2" class="w-[85vw] lg:w-[70vw] shrink-0 snap-center grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-zinc-950 p-6 sm:p-10 rounded-3xl border border-zinc-800 transition-all duration-500">
+          <div class="lg:col-span-7 space-y-6">
+            <div>
+              <h3 id="ln-zgTitle" class="font-black text-2xl sm:text-4xl tracking-tight uppercase mb-3">
+                შეგასწავლით <span class="text-transparent bg-clip-text bg-gradient-to-r from-lime-400 to-emerald-500">კრივს</span>
+              </h3>
+              <p id="ln-zgDesc" class="text-zinc-400 text-sm sm:text-base leading-relaxed">
+                გსურს დაეუფლო კრივის ხელოვნებას გამოცდილი ჩემპიონისგან? შემოუერთდი ჩვენს ვარჯიშებს და გაუმჯობესე ტექნიკა, სისწრაფე და გამძლეობა.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-zinc-900 border border-zinc-800/60 flex flex-col sm:flex-row gap-4 items-start sm:items-center">
+              <div class="w-12 h-12 bg-lime-950 border border-lime-500/20 text-lime-400 rounded-full flex items-center justify-center text-lg font-black shrink-0">ზგ</div>
+              <div>
+                <h4 class="text-lg font-black tracking-wide text-white uppercase">ზვიადი გიგატაძე</h4>
+                <p id="ln-zgRole" class="text-lime-400 text-[11px] font-bold uppercase tracking-wider mb-1">კრივის ინსტრუქტორი</p>
+                <p id="ln-zgTrainerDesc" class="text-zinc-400 text-xs sm:text-sm leading-relaxed">
+                  ზვიადი არის მსოფლიოს პრიზიორი, საქართველოს ჩემპიონი კრივში და უამრავი ტურნირის გამარჯვებული 💪
+                </p>
+              </div>
+            </div>
+            <div class="space-y-3">
+              <h5 id="ln-zgScheduleTitle" class="text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-500">სავარჯიშო დღეები & საათები</h5>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="bg-zinc-900 border border-zinc-800 p-3 rounded-xl flex items-center gap-3">
+                  <span>📅</span><div><p id="ln-dayMon3" class="text-[10px] uppercase text-zinc-500 font-bold">ორშაბათი</p><p class="text-sm font-bold text-white mt-0.5">18:30</p></div>
+                </div>
+                <div class="bg-zinc-900 border border-zinc-800 p-3 rounded-xl flex items-center gap-3">
+                  <span>📅</span><div><p id="ln-dayWed3" class="text-[10px] uppercase text-zinc-500 font-bold">ოთხშაბათი</p><p class="text-sm font-bold text-white mt-0.5">18:30</p></div>
+                </div>
+                <div class="bg-zinc-900 border border-zinc-800 p-3 rounded-xl flex items-center gap-3">
+                  <span>📅</span><div><p id="ln-dayFri3" class="text-[10px] uppercase text-zinc-500 font-bold">პარასკევი</p><p class="text-sm font-bold text-white mt-0.5">18:30</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-5">
+            <img src="zvio.png" alt="ზვიადი გიგატაძე - კრივი" class="w-full h-full object-cover object-top rounded-xl">
+          </div>
+        </div>
+
+        <!-- სლაიდი 4: ლევანი კლდიაშვილი -->
+        <div id="slide-3" class="w-[85vw] lg:w-[70vw] shrink-0 snap-center grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-zinc-950 p-6 sm:p-10 rounded-3xl border border-zinc-800 transition-all duration-500">
+          <div class="lg:col-span-7 space-y-6">
+            <div>
+              <h3 id="ln-lkTitle" class="font-black text-2xl sm:text-4xl tracking-tight uppercase mb-3">
+                დაეუფლე <span class="text-transparent bg-clip-text bg-gradient-to-r from-lime-400 to-emerald-500">კრივს</span> ჩემპიონთან
+              </h3>
+              <p id="ln-lkDesc" class="text-zinc-400 text-sm sm:text-base leading-relaxed">
+                განავითარე კრივის ტექნიკა, სისწრაფე და ფიზიკური მდგომარეობა მაღალკვალიფიციური ინსტრუქტორის ხელმძღვანელობით.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-zinc-900 border border-zinc-800/60 flex flex-col sm:flex-row gap-4 items-start sm:items-center">
+              <div class="w-12 h-12 bg-lime-950 border border-lime-500/20 text-lime-400 rounded-full flex items-center justify-center text-lg font-black shrink-0">ლკ</div>
+              <div>
+                <h4 class="text-lg font-black tracking-wide text-white uppercase">ლევანი კლდიაშვილი</h4>
+                <p id="ln-lkRole" class="text-lime-400 text-[11px] font-bold uppercase tracking-wider mb-1">კრივის ინსტრუქტორი</p>
+                <p id="ln-lkTrainerDesc" class="text-zinc-400 text-xs sm:text-sm leading-relaxed">
+                  ლევანი არის მრავალგზის საქართველოს ჩემპიონი კრივში და სხვადასხვა უამრავი ტურნირის გამარჯვებული 💪
+                </p>
+              </div>
+            </div>
+            <div class="space-y-3">
+              <h5 id="ln-lkScheduleTitle" class="text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-500">სავარჯიშო დღეები & საათები</h5>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="bg-zinc-900 border border-zinc-800 p-3 rounded-xl flex items-center gap-3">
+                  <span>📅</span><div><p id="ln-dayMon4" class="text-[10px] uppercase text-zinc-500 font-bold">ორშაბათი</p><p class="text-sm font-bold text-white mt-0.5">10:00</p></div>
+                </div>
+                <div class="bg-zinc-900 border border-zinc-800 p-3 rounded-xl flex items-center gap-3">
+                  <span>📅</span><div><p id="ln-dayWed4" class="text-[10px] uppercase text-zinc-500 font-bold">ოთხშაბათი</p><p class="text-sm font-bold text-white mt-0.5">10:00</p></div>
+                </div>
+                <div class="bg-zinc-900 border border-zinc-800 p-3 rounded-xl flex items-center gap-3">
+                  <span>📅</span><div><p id="ln-dayFri4" class="text-[10px] uppercase text-zinc-500 font-bold">პარასკევი</p><p class="text-sm font-bold text-white mt-0.5">10:00</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-5">
+            <img src="leo.png" alt="ლევანი კლდიაშვილი - კრივი" class="w-full h-full object-cover object-top rounded-xl">
+          </div>
+        </div>
+
+        <!-- სლაიდი 5: თამთა მეგრელიშვილი -->
+        <div id="slide-4" class="w-[85vw] lg:w-[70vw] shrink-0 snap-center grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-zinc-950 p-6 sm:p-10 rounded-3xl border border-zinc-800 transition-all duration-500">
+          <div class="lg:col-span-7 space-y-6">
+            <div>
+              <h3 id="ln-tmTitle" class="font-black text-2xl sm:text-4xl tracking-tight uppercase mb-3">
+                აღმოაჩინე <span class="text-transparent bg-clip-text bg-gradient-to-r from-lime-400 to-emerald-500">იოგა</span>
+              </h3>
+              <p id="ln-tmDesc" class="text-zinc-400 text-sm sm:text-base leading-relaxed">
+                გსურს სხეულისა და გონების ჰარმონია? შემოუერთდი იოგის სავარჯიშოებს, სადაც განავითარებ მოქნილობას, სიმშვიდესა და შინაგან წონასწორობას.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-zinc-900 border border-zinc-800/60 flex flex-col sm:flex-row gap-4 items-start sm:items-center">
+              <div class="w-12 h-12 bg-lime-950 border border-lime-500/20 text-lime-400 rounded-full flex items-center justify-center text-lg font-black shrink-0">თმ</div>
+              <div>
+                <h4 class="text-lg font-black tracking-wide text-white uppercase">თამთა მეგრელიშვილი</h4>
+                <p id="ln-tmRole" class="text-lime-400 text-[11px] font-bold uppercase tracking-wider mb-1">იოგის ინსტრუქტორი</p>
+                <p id="ln-tmTrainerDesc" class="text-zinc-400 text-xs sm:text-sm leading-relaxed">
+                  თამთა არის სერტიფიცირებული და თავისი საქმის პროფესიონალი ინსტრუქტორი ❤️
+                </p>
+              </div>
+            </div>
+            <div class="space-y-3">
+              <h5 id="ln-tmScheduleTitle" class="text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-500">სავარჯიშო დღეები & საათები</h5>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="bg-zinc-900 border border-zinc-800 p-3 rounded-xl flex items-center gap-3">
+                  <span>📅</span><div><p id="ln-dayMon5" class="text-[10px] uppercase text-zinc-500 font-bold">ორშაბათი</p><p class="text-sm font-bold text-white mt-0.5">18:30</p></div>
+                </div>
+                <div class="bg-zinc-900 border border-zinc-800 p-3 rounded-xl flex items-center gap-3">
+                  <span>📅</span><div><p id="ln-dayWed5" class="text-[10px] uppercase text-zinc-500 font-bold">ოთხშაბათი</p><p class="text-sm font-bold text-white mt-0.5">18:30</p></div>
+                </div>
+                <div class="bg-zinc-900 border border-zinc-800 p-3 rounded-xl flex items-center gap-3">
+                  <span>📅</span><div><p id="ln-dayFri5" class="text-[10px] uppercase text-zinc-500 font-bold">პარასკევი</p><p class="text-sm font-bold text-white mt-0.5">18:30</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-5">
+            <img src="tamta.png" alt="თამთა მეგრელიშვილი - იოგა" class="w-full h-full object-cover object-top rounded-xl">
+          </div>
+        </div>
+
+        <!-- სლაიდი 6: გიორგი ჩუბინიძე -->
+        <div id="slide-5" class="w-[85vw] lg:w-[70vw] shrink-0 snap-center grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-zinc-950 p-6 sm:p-10 rounded-3xl border border-zinc-800 transition-all duration-500">
+          <div class="lg:col-span-7 space-y-6">
+            <div>
+              <h3 id="ln-gcTitle" class="font-black text-2xl sm:text-4xl tracking-tight uppercase mb-3">
+                დაეუფლე <span class="text-transparent bg-clip-text bg-gradient-to-r from-lime-400 to-emerald-500">CROSSFIT</span>-ს
+              </h3>
+              <p id="ln-gcDesc" class="text-zinc-400 text-sm sm:text-base leading-relaxed">
+                გსურს კომპლექსური და ინტენსიური ვარჯიში გამოცდილი ჩემპიონისგან? შემოუერთდი კროსფიტის ვარჯიშებს ძალის, სისწრაფისა და გამძლეობის გასავითარებლად.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-zinc-900 border border-zinc-800/60 flex flex-col sm:flex-row gap-4 items-start sm:items-center">
+              <div class="w-12 h-12 bg-lime-950 border border-lime-500/20 text-lime-400 rounded-full flex items-center justify-center text-lg font-black shrink-0">გჩ</div>
+              <div>
+                <h4 class="text-lg font-black tracking-wide text-white uppercase">გიორგი ჩუბინიძე</h4>
+                <p id="ln-gcRole" class="text-lime-400 text-[11px] font-bold uppercase tracking-wider mb-1">CrossFit ინსტრუქტორი</p>
+                <p id="ln-gcTrainerDesc" class="text-zinc-400 text-xs sm:text-sm leading-relaxed">
+                  გიორგი საქართველოს მრავალგზის ჩემპიონია რაგბიში, როგორც მოთამაშე, ასევე მწვრთნელი, საერთაშორისო გამოცდილებით 💪
+                </p>
+              </div>
+            </div>
+            <div class="space-y-3">
+              <h5 id="ln-gcScheduleTitle" class="text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-500">სავარჯიშო დღეები & საათები</h5>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="bg-zinc-900 border border-zinc-800 p-3 rounded-xl flex items-center gap-3">
+                  <span>📅</span><div><p id="ln-dayMon6" class="text-[10px] uppercase text-zinc-500 font-bold">ორშაბათი</p><p class="text-sm font-bold text-white mt-0.5">18:00</p></div>
+                </div>
+                <div class="bg-zinc-900 border border-zinc-800 p-3 rounded-xl flex items-center gap-3">
+                  <span>📅</span><div><p id="ln-dayWed6" class="text-[10px] uppercase text-zinc-500 font-bold">ოთხშაბათი</p><p class="text-sm font-bold text-white mt-0.5">18:00</p></div>
+                </div>
+                <div class="bg-zinc-900 border border-zinc-800 p-3 rounded-xl flex items-center gap-3">
+                  <span>📅</span><div><p id="ln-dayFri6" class="text-[10px] uppercase text-zinc-500 font-bold">პარასკევი</p><p class="text-sm font-bold text-white mt-0.5">18:00</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-5">
+            <img src="gio.png" alt="გიორგი ჩუბინიძე - CrossFit" class="w-full h-full object-cover object-top rounded-xl">
+          </div>
+        </div>
+
+      </div>
+      </div>
+
+      <!-- ისრები მობილურზე (ცენტრში, კონტეინერის ქვეშ) -->
+      <div class="flex sm:hidden justify-center gap-4 mt-6">
+        <button onclick="prevSlide()" aria-label="წინა მწვრთნელი" class="w-11 h-11 rounded-full bg-zinc-900 border border-zinc-700 hover:bg-lime-500 hover:border-lime-500 hover:text-black text-white flex items-center justify-center transition">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+        </button>
+        <button onclick="nextSlide()" aria-label="შემდეგი მწვრთნელი" class="w-11 h-11 rounded-full bg-zinc-900 border border-zinc-700 hover:bg-lime-500 hover:border-lime-500 hover:text-black text-white flex items-center justify-center transition">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Advantages Section -->
+  <section id="advantages" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <h2 id="ln-advTitle" class="font-display text-3xl sm:text-4xl font-black mb-4 uppercase">რატომ X AREA?</h2>
+      <p id="ln-advDesc" class="text-zinc-400 font-light">ყველაფერი რაც გჭირდება დასახული მიზნების მისაღწევად ერთ სივრცეში.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="bg-zinc-900 p-8 rounded-2xl border border-zinc-800 hover:border-lime-500/30 transition">
+        <div class="text-lime-500 text-3xl mb-4">💪</div>
+        <h3 id="ln-adv1Title" class="font-display text-xl font-bold mb-2 uppercase">თანამედროვე ტრენაჟორები</h3>
+        <p id="ln-adv1Desc" class="text-zinc-400 text-sm leading-relaxed">დარბაზი სრულადაა აღჭურვილი მრავალფეროვანი და გამართული სავარჯიშო მოწყობილობებით ყველა კუნთთა ჯგუფისთვის.</p>
+      </div>
+      <div class="bg-zinc-900 p-8 rounded-2xl border border-zinc-800 hover:border-lime-500/30 transition">
+        <div class="text-lime-500 text-3xl mb-4">💦</div>
+        <h3 id="ln-adv2Title" class="font-display text-xl font-bold mb-2 uppercase">კომფორტული საუნა</h3>
+        <p id="ln-adv2Desc" class="text-zinc-400 text-sm leading-relaxed">ვარჯიშის შემდგომი რელაქსაციისთვის დარბაზში დაგხვდებათ მაღალი ხარისხის საუნა, რომელიც შედის ვიზიტის ღირებულებაში.</p>
+      </div>
+      <div class="bg-zinc-900 p-8 rounded-2xl border border-zinc-800 hover:border-lime-500/30 transition">
+        <div class="text-lime-500 text-3xl mb-4">👊</div>
+        <h3 id="ln-adv3Title" class="font-display text-xl font-bold mb-2 uppercase">კრივის & თავისუფალი ზონა</h3>
+        <p id="ln-adv3Desc" class="text-zinc-400 text-sm leading-relaxed">ცალკე გამოყოფილი მეორე დარბაზი კრივის ტომრებითა და დიდი თავისუფალი სივრცით ინტენსიური კარდიო ვარჯიშებისთვის.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews Section -->
+  <section id="reviews" class="py-24 bg-zinc-900 border-t border-zinc-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <h2 id="ln-reviewsTitle" class="font-display text-3xl sm:text-4xl font-black text-white uppercase">რას ამბობენ წევრები</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-zinc-950 p-8 rounded-2xl border border-zinc-800 flex flex-col justify-between">
+          <p id="ln-reviewText1" class="text-zinc-300 italic leading-relaxed mb-6">"სავარაუდოდ საუკეთესო სპორტული დარბაზია ქუთაისში. კარგად მოვლილი, საკმაოდ დიდი და სრულად აღჭურვილი."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-lime-950 text-lime-400 border border-lime-900/50 rounded-full flex items-center justify-center font-bold text-sm">V1</div>
+            <div>
+              <h4 class="font-semibold text-sm text-white">Visitor N1</h4>
+            </div>
+          </div>
+        </div>
+        <div class="bg-zinc-950 p-8 rounded-2xl border border-zinc-800 flex flex-col justify-between">
+          <p id="ln-reviewText2" class="text-zinc-300 italic leading-relaxed mb-6">"შესანიშნავი დარბაზია. დიდია და ყველაფერს იპოვით. ყველაზე მეტად კრივის ტომრები და მეორე ოთახში არსებული თავისუფალი სივრცე მომწონს."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-zinc-800 text-zinc-300 rounded-full flex items-center justify-center font-bold text-sm">V2</div>
+            <div>
+              <h4 class="font-semibold text-sm text-white">Visitor N2</h4>
+            </div>
+          </div>
+        </div>
+        <div class="bg-zinc-950 p-8 rounded-2xl border border-zinc-800 flex flex-col justify-between">
+          <p id="ln-reviewText3" class="text-zinc-300 italic leading-relaxed mb-6">"არის საკმაოდ კარგი საუნა და დარბაზი. ერთი ვიზიტი ღირდა 15 ლარი და ამ ფასში საუნით სარგებლობაც შედის."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-emerald-950 text-emerald-400 border border-emerald-900/50 rounded-full flex items-center justify-center font-bold text-sm">V3</div>
+            <div>
+              <h4 class="font-semibold text-sm text-white">Visitor N3</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer / Contact Section -->
+  <footer id="contact" class="bg-zinc-950 text-zinc-500 py-16 border-t border-zinc-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-12 text-sm">
+      <div>
+        <h4 class="text-white font-display font-bold text-lg mb-4">X AREA • იქს არეა</h4>
+        <p id="ln-footerAddress" class="leading-relaxed text-zinc-400">სულხან-საბას გამზირი 10,<br/>ქუთაისი, საქართველო</p>
+        
+      </div>
+      <div>
+        <h4 id="ln-footerHoursTitle" class="text-white font-display font-bold text-lg mb-4">კონტაქტი და საათები</h4>
+        <p class="mb-2"><span id="ln-footerOpenLabel">სამუშაო საათები:</span> <span class="text-lime-400">ღიაა · იკეტება 12:00 AM</span></p>
+        <p class="mb-2"><span id="ln-footerPhoneLabel">ტელეფონი:</span> <a href="tel:579055367" class="text-white hover:underline">579 05 53 67</a></p>
+        <p><span id="ln-footerFbLabel">ინსტაგრამი:</span> <a href="https://www.instagram.com/xarea_fitness/" target="_blank" rel="noreferrer" class="text-white hover:underline">instagram.com</a></p>
+      </div>
+      <div>
+        <h4 id="ln-footerExperienceTitle" class="text-white font-display font-bold text-lg mb-4">დაიწყე დღესვე</h4>
+        <p id="ln-footerExperienceDesc" class="text-zinc-400 text-sm leading-relaxed">არ გადადო ვარჯიში ხვალისთვის. X AREA-ს გუნდი გელოდება საუკეთესო შედეგების მისაღწევად.</p>
+      </div>
+    </div>
+    <div class="text-center text-xs text-zinc-700 mt-12 pt-8 border-t border-zinc-900">
+      <p>&copy; 2026 X AREA Fitness Center. All rights reserved.</p>
+      <p class="mt-2 text-zinc-600">
+        Designed by:
+        <a href="https://www.instagram.com/kalaijani_73/" target="_blank" class="text-lime-500 hover:text-white transition">
+          Luka Kalaijani
+        </a>
+      </p>
+    </div>
+  </footer>
+  
+
+  <!-- სკრიპტები -->
+  <script>
+    // კარუსელის ლოგიკა (Flex-row სრიალის პრინციპი)
+    let currentSlide = 0;
+    const totalSlides = 6;
+    const container = document.getElementById('slider-container');
+    let autoplayTimer = null;
+
+    function scrollToSlide(index) {
+      const slide = document.getElementById(`slide-${index}`);
+      if (slide && container) {
+        // პოულობს შესაბამის პოზიციას კონტეინერში და ასრიალებს იქამდე
+        const offsetLeft = slide.offsetLeft - container.offsetLeft;
+        container.scrollTo({
+          left: offsetLeft - 16, // მცირე დაშორება იდეალური ცენტრირებისთვის
+          behavior: 'smooth'
+        });
+      }
+    }
+
+    // შემდეგ/წინა სლაიდზე გადასვლა ისრებით
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % totalSlides;
+      scrollToSlide(currentSlide);
+      restartAutoplay();
+    }
+
+    function prevSlide() {
+      currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+      scrollToSlide(currentSlide);
+      restartAutoplay();
+    }
+
+    // ავტომატური გადართვის ფუნქცია (Autoplay)
+    function startAutoplay() {
+      autoplayTimer = setInterval(() => {
+        currentSlide = (currentSlide + 1) % totalSlides;
+        scrollToSlide(currentSlide);
+      }, 5000); // 5000ms = 5 წამი
+    }
+
+    // ისრით ხელით გადართვის შემდეგ ავტოსქროლის თავიდან დაწყება
+    function restartAutoplay() {
+      if (autoplayTimer) clearInterval(autoplayTimer);
+      startAutoplay();
+    }
+
+    // ავტომატური გადართვის გაშვება საიტის ჩატვირთვისას
+    startAutoplay();
+
+    // ენების მართვა
+    let currentLang = 'ka';
+    const translations = {
+      en: {
+        langBtn: "KA",
+        navSubtitle: "Fitness Center • Kutaisi",
+        navAbout: "About Us",
+        navMma: "MMA Section",
+        navAdvantages: "Advantages",
+        navReviews: "Reviews",
+        navContact: "Contact",
+        btnCall: "Call Now",
+        heroTagline: "YOUR TRANSFORMATION ZONE",
+        heroTitle: 'REACH YOUR <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-lime-400 to-emerald-500">MAXIMUM</span>',
+        heroDesc: "The best destination in Kutaisi for training and healthy living. Modern equipment, wide space, and a premium sauna for perfect results.",
+        heroBtnStart: "Learn More",
+        heroBtnCall: "Call & Start Now",
+        aboutReviewsCount: "(91 Google Reviews)",
+        aboutTitle: "LARGEST & BEST EQUIPPED GYM IN KUTAISI",
+        aboutDesc: "X AREA is a modern fitness center located on Sulkhan-Saba Avenue. We provide a large, well-ventilated space, a wide range of professional exercise machines, punching bags, and an open layout area for your ultimate training progress.",
+        priceLabel: "Single Visit",
+        priceVal: '15 ₾ <span class="text-xs font-normal text-zinc-500">/ sauna included</span>',
+        infoSaunaLabel: "Finnish Sauna",
+        infoSaunaVal: "✓ Included in price",
+        infoSpaceLabel: "Free Space",
+        infoSpaceVal: "✓ Large workout zones",
+        
+        mmaSectionTagline: "PROFESSIONAL TRAINING",
+        mmaSectionTitle: "OUR INSTRUCTORS",
+        mmaTitle: 'LEARN <span class="text-transparent bg-clip-text bg-gradient-to-r from-lime-400 to-emerald-500">MMA</span> FROM THE BEST',
+        mmaDesc: "Want to master Mixed Martial Arts? Join our intensive training sessions to build strength, endurance, and proper fighting technique.",
+        mmaRole: "MMA Fitness Instructor",
+        mmaTrainerDesc: "Soso is a Champion of Georgia in wrestling, a European prize-winner, and the winner of numerous tournaments.",
+        mmaScheduleTitle: "TRAINING DAYS & HOURS",
+        dayTue1: "Tuesday",
+        dayThu1: "Thursday",
+        dayFri1: "Friday",
+        mmaBtn: "Join Group",
+        
+        kbTitle: 'LEARN <span class="text-transparent bg-clip-text bg-gradient-to-r from-lime-400 to-emerald-500">MMA</span> WITH A CHAMPION',
+        kbDesc: "Master mixed martial arts, build strength, and increase endurance in world-class intensive training programs.",
+        kbRole: "MMA Fitness Instructor",
+        kbTrainerDesc: "Jaba Tkabladze is a World Champion in Kickboxing. Jaba is also a Champion of Georgia and winner of many international tournaments. 💪",
+        kbScheduleTitle: "TRAINING DAYS & HOURS",
+        dayTue2: "Tuesday",
+        dayThu2: "Thursday",
+        dayFri2: "Friday",
+        kbBtn: "Join Group",
+
+        zgTitle: 'LEARN <span class="text-transparent bg-clip-text bg-gradient-to-r from-lime-400 to-emerald-500">BOXING</span>',
+        zgDesc: "Want to master boxing under an experienced champion? Join our training sessions and sharpen your technique, speed, and endurance.",
+        zgRole: "Boxing Instructor",
+        zgTrainerDesc: "Zviadi is a World prize-winner, Champion of Georgia in boxing, and winner of numerous tournaments 💪",
+        zgScheduleTitle: "TRAINING DAYS & HOURS",
+        dayMon3: "Monday",
+        dayWed3: "Wednesday",
+        dayFri3: "Friday",
+        zgBtn: "Join Group",
+
+        lkTitle: 'LEARN <span class="text-transparent bg-clip-text bg-gradient-to-r from-lime-400 to-emerald-500">BOXING</span> WITH A CHAMPION',
+        lkDesc: "Develop your boxing technique, speed, and physical condition under the guidance of a highly qualified instructor.",
+        lkRole: "Boxing Instructor",
+        lkTrainerDesc: "Levani is a multiple-time Champion of Georgia in boxing and winner of many tournaments 💪",
+        lkScheduleTitle: "TRAINING DAYS & HOURS",
+        dayMon4: "Monday",
+        dayWed4: "Wednesday",
+        dayFri4: "Friday",
+        lkBtn: "Join Group",
+
+        tmTitle: 'DISCOVER <span class="text-transparent bg-clip-text bg-gradient-to-r from-lime-400 to-emerald-500">YOGA</span>',
+        tmDesc: "Looking for harmony of body and mind? Join our yoga sessions to build flexibility, calm, and inner balance.",
+        tmRole: "Yoga Instructor",
+        tmTrainerDesc: "Tamta is a certified instructor and a true professional in her field ❤️",
+        tmScheduleTitle: "TRAINING DAYS & HOURS",
+        dayMon5: "Monday",
+        dayWed5: "Wednesday",
+        dayFri5: "Friday",
+        tmBtn: "Join Group",
+
+        gcTitle: 'MASTER <span class="text-transparent bg-clip-text bg-gradient-to-r from-lime-400 to-emerald-500">CROSSFIT</span>',
+        gcDesc: "Want a complete, high-intensity workout from an experienced champion? Join our CrossFit sessions to build strength, speed, and endurance.",
+        gcRole: "CrossFit Instructor",
+        gcTrainerDesc: "Giorgi is a multiple-time Champion of Georgia in rugby, both as a player and coach, with international experience 💪",
+        gcScheduleTitle: "TRAINING DAYS & HOURS",
+        dayMon6: "Monday",
+        dayWed6: "Wednesday",
+        dayFri6: "Friday",
+        gcBtn: "Join Group",
+
+        advTitle: "Why X AREA?",
+        advDesc: "Everything you need to reach your fitness goals in one place.",
+        adv1Title: "Modern Machines",
+        adv1Desc: "Fully equipped with modern and well-maintained equipment targeting all muscle groups.",
+        adv2Title: "Comfortable Sauna",
+        adv2Desc: "Enjoy a high-quality sauna experience for post-workout recovery, fully included in your visit.",
+        adv3Title: "Boxing & Free Zone",
+        adv3Desc: "A dedicated secondary room featuring heavy bags and ample space for functional/cardio workouts.",
+        reviewsTitle: "What Members Say",
+        reviewText1: '"Probably the best gym in Kutaisi. Well maintained, relatively big, well equipped."',
+        reviewRole1: "Local Guide",
+        reviewText2: '"Great gym. It\'s large you can find everything there. Mostly i love punching bags and free space in the sec room."',
+        reviewRole2: "Local Guide",
+        reviewText3: '"There is a sauna, quite a decent gym. It cost 15 Lari per session, and the sauna is included in the price."',
+        reviewRole3: "Visitor",
+        footerAddress: "10 Sulkhan-Saba Avenue,<br>Kutaisi 4600, Georgia",
+        footerHoursTitle: "Contact & Hours",
+        footerOpenLabel: "Working Hours:",
+        footerPhoneLabel: "Phone:",
+        footerFbLabel: "Facebook:",
+        footerExperienceTitle: "Start Today",
+        footerExperienceDesc: "Don't put off your fitness goals until tomorrow. X AREA is ready to power up your transformation journey."
+      },
+      ka: {
+        langBtn: "EN",
+        navSubtitle: "ფიტნეს ცენტრი • ქუთაისი",
+        navAbout: "ჩვენ შესახებ",
+        navMma: "MMA სექცია",
+        navAdvantages: "უპირატესობები",
+        navReviews: "შეფასებები",
+        navContact: "კონტაქტი",
+        btnCall: "დარეკვა",
+        heroTagline: "შენი ტრანსფორმაციის ზონა",
+        heroTitle: 'მიაღწიე <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-lime-400 to-emerald-500">მაქსიმუმს</span>',
+        heroDesc: "საუკეთესო სივრცე ქუთაისში ვარჯიშისა და ჯანსაღი lifestyle-ისთვის. თანამედროვე ტრენაჟორები, დიდი სივრცე და კომფორტული საუნა სრულყოფილი შედეგისთვის.",
+        heroBtnStart: "გაიგე მეტი",
+        heroBtnCall: "დარეკე და დაიწყე",
+        aboutReviewsCount: "(91 Google-ის შეფასება)",
+        aboutTitle: "ყველაზე დიდი და აღჭურვილი დარბაზი ქუთაისში",
+        aboutDesc: "იქს არეა (X AREA) არის თანამედროვე ფიტნეს ცენტრი, რომელიც მდებარეობს სულხან-საბას გამზირზე. ჩვენ გთავაზობთ დიდ და კარგად ვენტილირებად სივრცეს, მრავალფეროვან პროფესიონალურ ტრენაჟორებს, კრივის ტომრებს და თავისუფალ ზონას თქვენი მაქსიმალური პროგრესისთვის.",
+        priceLabel: "ერთჯერადი ვიზიტი",
+        priceVal: '15 ₾ <span class="text-xs font-normal text-zinc-500">/ მოიცავს საუნას</span>',
+        infoSaunaLabel: "ფინური საუნა",
+        infoSaunaVal: "✓ შედის ფასში",
+        infoSpaceLabel: "თავისუფალი სივრცე",
+        infoSpaceVal: "✓ დიდი სავარჯიშო ზონა",
+        
+        mmaSectionTagline: "პროფესიონალური წვრთნა",
+        mmaSectionTitle: "ჩვენი ინსტრუქტორები",
+        mmaTitle: 'შეგასწავლით <span class="text-transparent bg-clip-text bg-gradient-to-r from-lime-400 to-emerald-500">MMA</span>-ს',
+        mmaDesc: "გსურს დაეუფლო შერეულ ორთაბრძოლებს საუკეთესოებისგან? შემოუერთდი ჩვენს ინტენსიურ ვარჯიშებს, სადაც განავითარებ ძალას, გამძლეობასა და საბრძოლო ტექნიკას.",
+        mmaRole: "MMA ფიტნეს ინსტრუქტორი",
+        mmaTrainerDesc: "სოსო არის საქართველოს ჩემპიონი ჭიდაობაში, ასევე ევროპის პრიზიორი და უამრავი ტურნირის გამარჯვებული.",
+        mmaScheduleTitle: "სავარჯიშო დღეები & საათები",
+        dayTue1: "სამშაბათი",
+        dayThu1: "ხუთშაბათი",
+        dayFri1: "პარასკევი",
+        mmaBtn: "ჩაეწერე ჯგუფში",
+        
+        kbTitle: 'დაეუფლე <span class="text-transparent bg-clip-text bg-gradient-to-r from-lime-400 to-emerald-500">MMA</span>-ს ჩემპიონთან',
+        kbDesc: "განავითარე საბრძოლო ხელოვნება, გაზარდე ძალა და გამძლეობა მსოფლიო დონის ინტენსიურ სავარჯიშო პროგრამებში.",
+        kbRole: "MMA ფიტნეს ინსტრუქტორი",
+        kbTrainerDesc: "ჯაბა ტყაბლაძე მსოფლიო ჩემპიონი კიკბოქსში. ჯაბა ასევე გახლავთ საქართველოს ჩემპიონი და ბევრი საერთაშორისო ტურნირის გამარჯვებული💪",
+        kbScheduleTitle: "სავარჯიშო დღეები & საათები",
+        dayTue2: "სამშაბათი",
+        dayThu2: "ხუთშაბათი",
+        dayFri2: "პარასკევი",
+        kbBtn: "ჩაეწერე ჯგუფში",
+
+        zgTitle: 'შეგასწავლით <span class="text-transparent bg-clip-text bg-gradient-to-r from-lime-400 to-emerald-500">კრივს</span>',
+        zgDesc: "გსურს დაეუფლო კრივის ხელოვნებას გამოცდილი ჩემპიონისგან? შემოუერთდი ჩვენს ვარჯიშებს და გაუმჯობესე ტექნიკა, სისწრაფე და გამძლეობა.",
+        zgRole: "კრივის ინსტრუქტორი",
+        zgTrainerDesc: "ზვიადი არის მსოფლიოს პრიზიორი, საქართველოს ჩემპიონი კრივში და უამრავი ტურნირის გამარჯვებული 💪",
+        zgScheduleTitle: "სავარჯიშო დღეები & საათები",
+        dayMon3: "ორშაბათი",
+        dayWed3: "ოთხშაბათი",
+        dayFri3: "პარასკევი",
+        zgBtn: "ჩაეწერე ჯგუფში",
+
+        lkTitle: 'დაეუფლე <span class="text-transparent bg-clip-text bg-gradient-to-r from-lime-400 to-emerald-500">კრივს</span> ჩემპიონთან',
+        lkDesc: "განავითარე კრივის ტექნიკა, სისწრაფე და ფიზიკური მდგომარეობა მაღალკვალიფიციური ინსტრუქტორის ხელმძღვანელობით.",
+        lkRole: "კრივის ინსტრუქტორი",
+        lkTrainerDesc: "ლევანი არის მრავალგზის საქართველოს ჩემპიონი კრივში და სხვადასხვა უამრავი ტურნირის გამარჯვებული 💪",
+        lkScheduleTitle: "სავარჯიშო დღეები & საათები",
+        dayMon4: "ორშაბათი",
+        dayWed4: "ოთხშაბათი",
+        dayFri4: "პარასკევი",
+        lkBtn: "ჩაეწერე ჯგუფში",
+
+        tmTitle: 'აღმოაჩინე <span class="text-transparent bg-clip-text bg-gradient-to-r from-lime-400 to-emerald-500">იოგა</span>',
+        tmDesc: "გსურს სხეულისა და გონების ჰარმონია? შემოუერთდი იოგის სავარჯიშოებს, სადაც განავითარებ მოქნილობას, სიმშვიდესა და შინაგან წონასწორობას.",
+        tmRole: "იოგის ინსტრუქტორი",
+        tmTrainerDesc: "თამთა არის სერტიფიცირებული და თავისი საქმის პროფესიონალი ინსტრუქტორი ❤️",
+        tmScheduleTitle: "სავარჯიშო დღეები & საათები",
+        dayMon5: "ორშაბათი",
+        dayWed5: "ოთხშაბათი",
+        dayFri5: "პარასკევი",
+        tmBtn: "ჩაეწერე ჯგუფში",
+
+        gcTitle: 'დაეუფლე <span class="text-transparent bg-clip-text bg-gradient-to-r from-lime-400 to-emerald-500">CROSSFIT</span>-ს',
+        gcDesc: "გსურს კომპლექსური და ინტენსიური ვარჯიში გამოცდილი ჩემპიონისგან? შემოუერთდი კროსფიტის ვარჯიშებს ძალის, სისწრაფისა და გამძლეობის გასავითარებლად.",
+        gcRole: "CrossFit ინსტრუქტორი",
+        gcTrainerDesc: "გიორგი საქართველოს მრავალგზის ჩემპიონია რაგბიში, როგორც მოთამაშე, ასევე მწვრთნელი, საერთაშორისო გამოცდილებით 💪",
+        gcScheduleTitle: "სავარჯიშო დღეები & საათები",
+        dayMon6: "ორშაბათი",
+        dayWed6: "ოთხშაბათი",
+        dayFri6: "პარასკევი",
+        gcBtn: "ჩაეწერე ჯგუფში",
+
+        advTitle: "რატომ X AREA?",
+        advDesc: "ყველაფერი რაც გჭირდება დასახული მიზნების მისაღწევად ერთ სივრცეში.",
+        adv1Title: "თანამედროვე ტრენაჟორები",
+        adv1Desc: "დარბაზი სრულადაა აღჭურვილი მრავალფეროვანი და გამართული სავარჯიშო მოწყობილობებით ყველა კუნთთა ჯგუფისთვის.",
+        adv2Title: "კომფორტული საუნა",
+        adv2Desc: "ვარჯიშის შემდგომი რელაქსაციისთვის დარბაზში დაგხვდებათ მაღალი ხარისხის საუნა, რომელიც შედის ვიზიტის ღირებულებაში.",
+        adv3Title: "კრივის & თავისუფალი ზონა",
+        adv3Desc: "ცალკე გამოყოფილი მეორე დარბაზი კრივის ტომრებითა და დიდი თავისუფალი სივრცით ინტენსიური კარდიო ვარჯიშებისთვის.",
+        reviewsTitle: "რას ამბობენ წევრები",
+        reviewText1: '"სავარაუდოდ საუკეთესო სპორტული დარბაზია ქუთაისში. კარგად მოვლილი, საკმაოდ დიდი და სრულად აღჭურვილი."',
+        reviewRole1: "ადგილობრივი გიდი",
+        reviewText2: '"შესანიშნავი დარბაზია. დიდია და ყველაფერს იპოვით. ყველაზე მეტად კრივის ტომრები და მეორე ოთახში არსებული თავისუფალი სივრცე მომწონს."',
+        reviewRole2: "ადგილობრივი გიდი",
+        reviewText3: '"არის საკმაოდ კარგი საუნა და დარბაზი. ერთი ვიზიტი ღირდა 15 ლარი და ამ ფასში საუნით სარგებლობაც შედის."',
+        reviewRole3: "სტუმარი",
+        footerAddress: "სულხან-საბას გამზირი 10,<br>ქუთაისი 4600, საქართველო",
+        footerHoursTitle: "კონტაქტი და საათები",
+        footerOpenLabel: "სამუშაო საათები:",
+        footerPhoneLabel: "ტელეფონი:",
+        footerFbLabel: "ფეისბუქი:",
+        footerExperienceTitle: "დაიწყე დღესვე",
+        footerExperienceDesc: "არ გადადო ვარჯიში ხვალისთვის. X AREA-ს გუნდი გელოდება საუკეთესო შედეგების მისაღწევად."
+      }
+    };
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'ka' ? 'en' : 'ka';
+      document.documentElement.lang = currentLang;
+      
+      const t = translations[currentLang];
+      document.getElementById('lang-btn').innerText = t.langBtn;
+      
+      for (let key in t) {
+        const el = document.getElementById('ln-' + key) || document.getElementById(key);
+        if (el) {
+          el.innerHTML = t[key];
+        }
+      }
+    }
+
+    // უსაფრთხოების ფუნქციები
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    document.addEventListener('keydown', e => {
+      if (e.keyCode === 123) e.preventDefault();
+      if (e.ctrlKey && e.shiftKey && [73, 67, 74].includes(e.keyCode)) e.preventDefault();
+      if (e.ctrlKey && e.keyCode === 85) e.preventDefault();
+    });
+  </script>
+</body>
+</html>
